@@ -1,6 +1,6 @@
 import { v } from "convex/values"
 import { mutation, query } from "./_generated/server"
-import { verify } from "crypto"
+
 import { verifyAuth } from "./auth"
 
 export const create = mutation({

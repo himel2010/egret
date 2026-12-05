@@ -30,6 +30,7 @@ const ProjectIdLayout = ({
             minSize={MIN_SIDEBAR_WIDTH}
             maxSize={MAX_SIDEBAR_WIDTH}
             preferredSize={DEFAULT_CONVERSATION_SIDEBAR_WIDTH}
+            visible={false}
           >
             <div>Conversation Sidebar</div>
           </Allotment.Pane>

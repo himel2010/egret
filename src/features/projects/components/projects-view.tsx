@@ -52,8 +52,8 @@ const ProjectsView = () => {
           <div className="w-full flex justify-between gap-4 items-center">
             <div className="flex items-center gap-2 w-full group/logo">
               <img
-                src="/logo.svg"
-                alt="polaris"
+                src="/egret.png"
+                alt="egret"
                 className="size-[32px] md:size-[46px]"
               />
               <h1
@@ -62,7 +62,7 @@ const ProjectsView = () => {
                   font.className,
                 )}
               >
-                Polaris
+                Egret
               </h1>
             </div>
           </div>
