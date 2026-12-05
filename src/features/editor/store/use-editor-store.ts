@@ -14,7 +14,8 @@ const defaultTabState: TabState = {
 }
 interface EditorStore {
   tabs: Map<Id<"projects">, TabState>
-
+  output: string | null
+  setOutput: (output: string) => void
   getTabState: (projectId: Id<"projects">) => TabState
 
   openFile: (
@@ -30,6 +31,12 @@ interface EditorStore {
 
 export const useEditorStore = create<EditorStore>()((set, get) => ({
   tabs: new Map(),
+  output: null,
+
+  setOutput: (output) => {
+    set({ output })
+  },
+
   getTabState: (projectId) => {
     return get().tabs.get(projectId) ?? defaultTabState
   },

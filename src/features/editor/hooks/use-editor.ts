@@ -30,6 +30,8 @@ export const useEditor = (projectId: Id<"projects">) => {
   )
   return {
     openTabs: tabState.openTabs,
+    output: store.output,
+    setOutput: store.setOutput,
     activeTabId: tabState.activeTabId,
     previewTabId: tabState.previewTabId,
     openFile,

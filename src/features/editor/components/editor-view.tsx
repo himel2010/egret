@@ -6,11 +6,12 @@ import { useFile, useUpdateFile } from "@/features/projects/hooks/use-files"
 import Image from "next/image"
 import CodeEditor from "./code-editor"
 import { useRef } from "react"
+import OutputPanel from "@/features/code-runner/components/output-panel"
 
 const DEBOUNCE_MS = 1500
 
 const EditorView = ({ projectId }: { projectId: Id<"projects"> }) => {
-  const { activeTabId } = useEditor(projectId)
+  const { activeTabId, output } = useEditor(projectId)
   const activeFile = useFile(activeTabId)
   const updateFile = useUpdateFile()
   const isActiveFileBinary = activeFile && activeFile.storageId
@@ -53,6 +54,7 @@ const EditorView = ({ projectId }: { projectId: Id<"projects"> }) => {
         )}
         {isActiveFileBinary && <p>Binary file</p>}
       </div>
+      <OutputPanel output={output} />
     </div>
   )
 }

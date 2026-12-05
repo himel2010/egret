@@ -56,7 +56,7 @@ export const FileExplorer = ({ projectId }: { projectId: Id<"projects"> }) => {
           onClick={() => {
             setIsOpen((v) => !v)
           }}
-          className="group/project cursor-pointer w-ful text-left flex items-center gap-0.5 h-5.5 bg-accent font-bold"
+          className="group/project cursor-pointer w-full text-left flex items-center gap-0.5 h-5.5 bg-accent font-bold"
         >
           <ChevronRightIcon
             className={cn(
