@@ -31,7 +31,7 @@ const font = Poppins({
 
 const Navbar = ({ projectId }: { projectId: Id<"projects"> }) => {
   const project = useProject(projectId)
-  const renameProject = useRenameProject(projectId)
+  const renameProject = useRenameProject()
 
   const [isRenaming, setIsRenaming] = useState(false)
   const [name, setName] = useState("")
@@ -68,10 +68,10 @@ const Navbar = ({ projectId }: { projectId: Id<"projects"> }) => {
               <BreadcrumbLink className="flex items-center gap-1.5" asChild>
                 <Button variant="ghost" className="w-fit! p-1.5! h-7!">
                   <Link href="/">
-                    <Image src="/logo.svg" alt="Logo" width={20} height={20} />
+                    <Image src="/egret.png" alt="Logo" width={30} height={30} />
                   </Link>
                   <span className={cn("text-sm font-medium", font.className)}>
-                    Polaris
+                    Egret
                   </span>
                 </Button>
               </BreadcrumbLink>

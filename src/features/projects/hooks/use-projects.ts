@@ -22,6 +22,7 @@ export const useCreateProject = () => {
       })
 
       if (existingProjects !== undefined) {
+        // eslint-disable-next-line react-hooks/purity -- runs in optimistic update, not render
         const now = Date.now()
         const newProject = {
           _id: crypto.randomUUID() as Id<"projects">,
@@ -49,19 +50,13 @@ export const useRenameProject = () => {
       })
 
       if (existingProject !== undefined && existingProject !== null) {
+        // eslint-disable-next-line react-hooks/purity -- runs in optimistic update, not render
         const now = Date.now()
-        const newProject = {
-          _id: crypto.randomUUID() as Id<"projects">,
-          _creationTime: now,
-          name: args.name,
-          ownerId: "anonymous",
-          updatedAt: now,
-        }
 
         localStore.setQuery(
           api.projects.getById,
           { id: args.id },
-          { ...existingProject, name: args.name, updatedAt: Date.now() },
+          { ...existingProject, name: args.name, updatedAt: now },
         )
       }
       const existingProjects = localStore.getQuery(api.projects.getPartial, {

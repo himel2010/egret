@@ -8,7 +8,6 @@ import { Spinner } from "@/components/ui/spinner"
 import { FileIcon } from "@react-symbols/icons/utils"
 import { XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useCodeRunner } from "@/features/code-runner/hooks/useCodeRunner"
 import { runCode } from "@/features/code-runner/lib/api"
 import { Language } from "@/features/code-runner/constants"
 
@@ -88,7 +87,7 @@ const getLanguage = (file: Doc<"files">) => {
 }
 
 const TopNavigation = ({ projectId }: { projectId: Id<"projects"> }) => {
-  const { openTabs, activeTabId, setOutput, output } = useEditor(projectId)
+  const { openTabs, activeTabId, setOutput } = useEditor(projectId)
   const file = useFile(activeTabId)
 
   const handleCodeRun = async () => {

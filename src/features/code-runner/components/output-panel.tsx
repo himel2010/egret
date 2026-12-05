@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { ChevronDownIcon } from "lucide-react"
 import {
   Collapsible,
@@ -11,11 +11,13 @@ import { cn } from "@/lib/utils"
 
 const OutputPanel = ({ output }: { output: string | null }) => {
   const [open, setOpen] = useState(true)
+  const [prevOutput, setPrevOutput] = useState(output)
 
-  // Re-open whenever a new run produces output.
-  useEffect(() => {
-    if (output !== null) setOpen(true)
-  }, [output])
+  // Re-open whenever a new run produces output (state reset during render, no effect).
+  if (output !== prevOutput) {
+    setPrevOutput(output)
+    setOpen(true)
+  }
 
   if (output === null) return null
 

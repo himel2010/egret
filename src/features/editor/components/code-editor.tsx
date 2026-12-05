@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef } from "react"
 import { EditorView, keymap } from "@codemirror/view"
 import { indentWithTab } from "@codemirror/commands"
 
-import { oneDark } from "@codemirror/theme-one-dark"
 import { customTheme } from "../extensions/theme"
 import { getLanguageExtension } from "../extensions/language-extenstion"
 import { minimap } from "../extensions/minimap"
@@ -31,7 +30,6 @@ const CodeEditor = ({ fileName, initialValue = "", onChange }: Props) => {
       doc: initialValue,
       parent: editorRef.current,
       extensions: [
-        oneDark,
         customTheme,
         customSetup,
         languageExtension,
@@ -48,7 +46,7 @@ const CodeEditor = ({ fileName, initialValue = "", onChange }: Props) => {
     return () => {
       view.destroy()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-depts --initialValue
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- editor is created once per language; initialValue/onChange intentionally not deps
   }, [languageExtension])
 
   return <div ref={editorRef} className="size-full pl-4" />
